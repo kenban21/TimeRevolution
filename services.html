@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Услуги — TimeRevolution</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .sp-page {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 5rem 2rem 8rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 5rem;
+    }
+    .sp-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      background: linear-gradient(90deg,#fff,#00d4ff,#7c3aed,#00d4ff,#fff);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 4s linear infinite;
+      margin: 0.4rem 0 0.6rem;
+      min-height: 1.2em;
+    }
+    .sp-sub { color: #6b8cba; font-size: 1rem; letter-spacing: 1px; min-height: 1.4em; }
+    .sp-poem { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 1.2rem; }
+    .sp-poem p { color: #6b8cba; font-size: 1.05rem; line-height: 1.9; min-height: 1.4em; text-align: center; margin: 0; }
+    .sp-poem p.red { color: #f87171; }
+    .sp-divider { width: 100%; display: flex; align-items: center; gap: 1.2rem; }
+    .sp-divider-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(0,212,255,0.5), transparent); box-shadow: 0 0 8px rgba(0,212,255,0.2); }
+    .sp-divider-title { font-family: 'Orbitron', sans-serif; font-size: 0.8rem; letter-spacing: 4px; text-transform: uppercase; color: #00d4ff; text-shadow: 0 0 12px rgba(0,212,255,0.6); white-space: nowrap; }
+    .sp-java { display: flex; flex-direction: column; align-items: center; gap: 0.7rem; background: linear-gradient(135deg,#1a0a0a,#2d1010); border: 1px solid rgba(234,45,46,0.25); padding: 2.5rem 4rem; box-shadow: 0 0 30px rgba(234,45,46,0.1); }
+    .sp-java span { font-family: 'Orbitron', sans-serif; font-size: 0.7rem; letter-spacing: 2px; color: #EA2D2E; text-shadow: 0 0 8px rgba(234,45,46,0.5); }
+    .sp-web { width: 220px; background: #020818; border: 1px solid rgba(0,212,255,0.2); box-shadow: 0 0 30px rgba(0,212,255,0.08); overflow: hidden; }
+    .sp-web-bar { background: rgba(0,212,255,0.05); padding: 0.4rem 0.6rem; display: flex; gap: 0.3rem; border-bottom: 1px solid rgba(0,212,255,0.1); }
+    .sp-web-bar span { width: 7px; height: 7px; border-radius: 50%; background: rgba(0,212,255,0.3); display: inline-block; }
+    .sp-web-content { padding: 2rem; display: flex; align-items: center; justify-content: center; }
+    .sp-prices { width: 100%; border: 1px solid rgba(0,212,255,0.1); background: rgba(255,255,255,0.02); padding: 1.5rem 2rem; display: flex; flex-direction: column; gap: 0.8rem; }
+    .sp-price-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.04); padding-bottom: 0.6rem; }
+    .sp-price-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .sp-price-label { color: #6b8cba; font-size: 0.95rem; text-align: left; }
+    .sp-price-val { font-family: 'Orbitron', sans-serif; font-size: 0.8rem; color: #00d4ff; text-shadow: 0 0 8px rgba(0,212,255,0.4); white-space: nowrap; }
+    .sp-tg { display: inline-block; margin-top: 0.5rem; color: #00d4ff; text-decoration: underline; text-underline-offset: 4px; font-family: 'Orbitron', sans-serif; font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; }
+  </style>
+</head>
+<body>
+  <canvas id="stars"></canvas>
+
+  <header class="navbar">
+    <a href="index.html" class="logo" style="text-decoration:none">
+      <span class="logo-time">Time</span><span class="logo-revolution">Revolution</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Главная</a>
+      <a href="about.html">О нас</a>
+      <a href="services.html">Услуги</a>
+      <a href="projects.html">Проекты</a>
+    </nav>
+    <div style="width:80px"></div>
+  </header>
+
+  <div class="sp-page">
+
+    <!-- Заголовок -->
+    <div style="width:100%">
+      <p class="section-label" id="t1"></p>
+      <h1 class="sp-title" id="t2"></h1>
+      <p class="sp-sub" id="t3"></p>
+    </div>
+
+    <!-- Разделитель Java -->
+    <div class="sp-divider">
+      <div class="sp-divider-line"></div>
+      <div class="sp-divider-title">Java Modding</div>
+      <div class="sp-divider-line"></div>
+    </div>
+
+    <!-- Java иконка -->
+    <div class="sp-java">
+      <svg viewBox="0 0 128 128" width="110" height="110">
+        <path fill="#EA2D2E" d="M47.617 98.12s-4.767 2.774 3.397 3.71c9.892 1.13 14.947.968 25.845-1.092 0 0 2.871 1.795 6.873 3.351-24.439 10.47-55.308-.607-36.115-5.969zM44.629 84.455s-5.348 3.959 2.823 4.805c10.567 1.091 18.91 1.18 33.354-1.6 0 0 1.993 2.025 5.132 3.131-29.542 8.64-62.446.68-41.309-6.336z"/>
+        <path fill="#EA2D2E" d="M69.802 61.271c6.025 6.935-1.58 13.17-1.58 13.17s15.289-7.891 8.269-17.777c-6.559-9.215-11.587-13.792 15.635-29.58 0 0-42.731 10.67-22.324 34.187z"/>
+        <path fill="#EA2D2E" d="M76.491 1.587S89.459 14.563 64.188 34.51c-20.266 16.006-4.621 25.13-.007 35.559-11.831-10.673-20.509-20.07-14.688-28.815C58.041 28.42 81.722 22.195 76.491 1.587z"/>
+      </svg>
+      <span>Java Edition</span>
+    </div>
+
+    <!-- Описание модов -->
+    <div class="sp-poem">
+      <p id="m1"></p>
+      <p id="m2"></p>
+      <p id="m3"></p>
+      <p id="m4"></p>
+      <a href="https://t.me/+6YQIXFQlQGsxYzgy" target="_blank" class="sp-tg" id="mtg"></a>
+    </div>
+
+    <!-- Цены модов -->
+    <div class="sp-prices">
+      <div class="sp-price-row">
+        <span class="sp-price-label">Полная функция с нуля</span>
+        <span class="sp-price-val">200 — 300 ₽</span>
+      </div>
+      <div class="sp-price-row">
+        <span class="sp-price-label">Мини-мод / вспомогательный</span>
+        <span class="sp-price-val">50 — 100 ₽</span>
+      </div>
+      <div class="sp-price-row">
+        <span class="sp-price-label">Срок выполнения</span>
+        <span class="sp-price-val">Обсуждается</span>
+      </div>
+      <div class="sp-price-row">
+        <span class="sp-price-label">Оплата</span>
+        <span class="sp-price-val">После выполнения</span>
+      </div>
+    </div>
+
+    <!-- Разделитель Веб -->
+    <div class="sp-divider">
+      <div class="sp-divider-line"></div>
+      <div class="sp-divider-title">Веб-разработка</div>
+      <div class="sp-divider-line"></div>
+    </div>
+
+    <!-- Превью сайта -->
+    <div class="sp-web">
+      <div class="sp-web-bar"><span></span><span></span><span></span></div>
+      <div class="sp-web-content">
+        <div class="sp-logo" style="font-size:1rem">Time<span>Revolution</span></div>
+      </div>
+    </div>
+
+    <!-- Описание веб -->
+    <div class="sp-poem">
+      <p id="w1"></p>
+      <p id="w2"></p>
+      <p id="w3"></p>
+      <p id="w4" class="red"></p>
+    </div>
+
+    <!-- Цены веб -->
+    <div class="sp-prices">
+      <div class="sp-price-row">
+        <span class="sp-price-label">Стандартный сайт</span>
+        <span class="sp-price-val">1 000 ₽</span>
+      </div>
+      <div class="sp-price-row">
+        <span class="sp-price-label">Сложный / продвинутый</span>
+        <span class="sp-price-val">2 000 ₽</span>
+      </div>
+      <div class="sp-price-row">
+        <span class="sp-price-label">Используемые технологии</span>
+        <span class="sp-price-val">HTML · CSS · JavaScript</span>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    function typeEl(id, text, speed, cb) {
+      const el = document.getElementById(id);
+      if (!el) { if(cb) cb(); return; }
+      let i = 0;
+      function t() {
+        el.textContent = text.slice(0, i);
+        if (i < text.length) { i++; setTimeout(t, speed); }
+        else if (cb) cb();
+      }
+      t();
+    }
+
+    setTimeout(() => {
+      typeEl('t1', 'Что я делаю', 70, () =>
+        typeEl('t2', 'Услуги', 100, () =>
+          typeEl('t3', 'Подробная информация об услугах и условиях работы.', 35)
+        )
+      );
+    }, 400);
+
+    const texts = {
+      m1: 'Создаю модификации для Minecraft Java Edition под популярные СНГ серверы.',
+      m2: 'Работал с такими серверами как Reallyworld, FunTime и Hollyworld.',
+      m3: 'Опыт: создавал чит под Reallyworld с функциями AutoSugarCane, AutoLes, AutoLegChest и другими.',
+      m4: 'Подробнее о работах — в Telegram-канале.',
+      mtg: '→ Перейти в Telegram',
+      w1: 'Разрабатываю сайты с нуля — лендинги, портфолио, многостраничные проекты.',
+      w2: 'Анимации, авторизация, адаптивный дизайн, интерактивные элементы.',
+      w3: 'Каждый сайт делается под конкретную задачу — без шаблонов.',
+      w4: 'На данный момент создание сайтов на заказ приостановлено по личным причинам.',
+    };
+
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const id = e.target.id;
+          if (texts[id]) typeEl(id, texts[id], 28);
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    Object.keys(texts).forEach(id => {
+      const el = document.getElementById(id);
+      if (el) obs.observe(el);
+    });
+  </script>
+</body>
+</html>

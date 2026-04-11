@@ -1,0 +1,167 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TimeRevolution</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <canvas id="stars"></canvas>
+  <header class="navbar">
+    <div class="logo"><span class="logo-time">Time</span><span class="logo-revolution">Revolution</span></div>
+    <nav class="nav-links">
+      <a href="#hero">Главная</a>
+      <a href="#about">О нас</a>
+      <a href="#facts">Услуги</a>
+      <a href="#projects">Проекты</a>
+    </nav>
+    <button class="nav-cta" id="loginBtn">Войти</button>
+  </header>
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <p class="hero-sub" id="heroSub"></p>
+      <h1 class="hero-title"><span class="word-time">Time</span><span class="word-revolution">Revolution</span></h1>
+      <p class="hero-desc" data-type="Вселенная не имеет начала и конца — она просто есть. Время — это её дыхание. Мы живём внутри этого вдоха."></p>
+      <div class="hero-buttons">
+        <button class="btn-primary" onclick="scrollToSection('#about')">Начать путь</button>
+        <button class="btn-secondary" onclick="scrollToSection('#projects')">Узнать больше</button>
+      </div>
+    </div>
+    <div class="hero-orb"></div>
+  </section>
+  <section class="section" id="about">
+    <div class="section-inner">
+      <p class="section-label">О нас</p>
+      <h2 class="section-title">Кто стоит за <span class="glow-text">TimeRevolution</span>?</h2>
+      <div class="about-card">
+        <div class="about-avatar"><div class="avatar-ring"></div><div class="avatar-inner">TR</div></div>
+        <div class="about-text">
+          <h3>Начинающий разработчик</h3>
+          <p>Знаком с кодингом около полугода. За это время успел поработать с Java, HTML, CSS и JavaScript — создавал чит клиент для Minecraft, писал моды и теперь строю свой первый полноценный сайт.</p>
+          <p>TimeRevolution — это не просто проект. Это точка отсчёта. Место где фиксируется прогресс, хранятся идеи и рождаются новые вещи. <a href="#projects" class="inline-link">Проекты</a></p>
+          <div class="about-skills-row"><div class="about-skills"><span>Java</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Minecraft Modding</span></div><a href="about.html" style="display:block;margin-top:1rem;text-align:right;color:#00d4ff;text-decoration:underline;text-underline-offset:4px;font-family:Orbitron,sans-serif;font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;opacity:0.8;">Подробнее</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="facts">
+    <div class="section-inner">
+      <p class="section-label">Услуги</p>
+      <h2 class="section-title">Что я <span class="glow-text">предлагаю</span></h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-img service-img--java">
+            <svg viewBox="0 0 128 128" width="70" height="70"><path fill="#EA2D2E" d="M47.617 98.12s-4.767 2.774 3.397 3.71c9.892 1.13 14.947.968 25.845-1.092 0 0 2.871 1.795 6.873 3.351-24.439 10.47-55.308-.607-36.115-5.969zM44.629 84.455s-5.348 3.959 2.823 4.805c10.567 1.091 18.91 1.18 33.354-1.6 0 0 1.993 2.025 5.132 3.131-29.542 8.64-62.446.68-41.309-6.336z"/><path fill="#EA2D2E" d="M69.802 61.271c6.025 6.935-1.58 13.17-1.58 13.17s15.289-7.891 8.269-17.777c-6.559-9.215-11.587-13.792 15.635-29.58 0 0-42.731 10.67-22.324 34.187z"/><path fill="#EA2D2E" d="M76.491 1.587S89.459 14.563 64.188 34.51c-20.266 16.006-4.621 25.13-.007 35.559-11.831-10.673-20.509-20.07-14.688-28.815C58.041 28.42 81.722 22.195 76.491 1.587z"/></svg>
+            <span>Java Edition</span>
+          </div>
+          <div class="service-body">
+            <span class="service-tag">Minecraft Java</span>
+            <h3>Разработка модов</h3>
+            <p>Создаю модификации для Minecraft Java Edition под любые серверы. Полная функция с нуля или вспомогательный мод — обсуждается индивидуально.</p>
+            <div class="service-prices">
+              <div class="price-item"><span class="price-label">Полная функция</span><span class="price-value">200 — 300 руб.</span></div>
+              <div class="price-item"><span class="price-label">Мини-мод / вспомогательный</span><span class="price-value">50 — 100 руб.</span></div>
+            </div>
+            
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-card-notice">Временно недоступно для заказа</div><div class="service-img service-img--web">
+            <div class="web-preview">
+              <div class="wp-bar"><span></span><span></span><span></span></div>
+              <div class="wp-content"><div class="wp-logo">Time<span>Revolution</span></div></div>
+            </div>
+          </div>
+          <div class="service-body">
+            <span class="service-tag">Веб-разработка</span>
+            <h3>Создание сайтов</h3>
+            <p>Разрабатываю сайты с нуля — от простых лендингов до многостраничных проектов с анимациями, авторизацией и интерактивом.</p>
+            <div class="service-prices">
+              <div class="price-item"><span class="price-label">Стандартный сайт</span><span class="price-value">1 000 руб.</span></div>
+              <div class="price-item"><span class="price-label">Сложный / продвинутый</span><span class="price-value">2 000 руб.</span></div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+      <div class="services-contact">
+        <a href="https://t.me/+6YQIXFQlQGsxYzgy" target="_blank" class="btn-contact-center">Связаться</a>
+        <a href="services.html" style="display:block;text-align:center;margin-top:1.5rem;color:#00d4ff;text-decoration:underline;text-underline-offset:4px;font-family:Orbitron,sans-serif;font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;">Подробнее</a>
+      </div>
+    </div>
+  </section>
+
+  </section>
+  <section class="section" id="projects">
+    <div class="section-inner">
+      <p class="section-label">Наши работы</p>
+      <h2 class="section-title">Проекты</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-thumb"><img src="cheat.png" alt="Чит клиент" /><div class="project-thumb-bg" style="--c1:#1a1a2e;--c2:#16213e"></div><div class="project-badge abandoned">Заброшен</div></div>
+          <div class="project-info">
+            <span class="project-num">01</span>
+            <h3>Чит клиент</h3>
+            <p>Собственный чит клиент на Minecraft. Разработка прекращена, но это был первый серьёзный опыт в программировании.</p>
+            <a href="https://workupload.com/start/VjJk9pxMHuw" target="_blank" class="btn-download">&#11015; Скачать</a>
+            <div class="project-tags"><span>Java</span><span>Minecraft</span><span>Заброшен</span></div>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-thumb project-thumb--java"><div class="java-icon"><svg viewBox="0 0 128 128" width="80" height="80"><path fill="#EA2D2E" d="M47.617 98.12s-4.767 2.774 3.397 3.71c9.892 1.13 14.947.968 25.845-1.092 0 0 2.871 1.795 6.873 3.351-24.439 10.47-55.308-.607-36.115-5.969zM44.629 84.455s-5.348 3.959 2.823 4.805c10.567 1.091 18.91 1.18 33.354-1.6 0 0 1.993 2.025 5.132 3.131-29.542 8.64-62.446.68-41.309-6.336z"/><path fill="#EA2D2E" d="M69.802 61.271c6.025 6.935-1.58 13.17-1.58 13.17s15.289-7.891 8.269-17.777c-6.559-9.215-11.587-13.792 15.635-29.58 0 0-42.731 10.67-22.324 34.187z"/><path fill="#EA2D2E" d="M76.491 1.587S89.459 14.563 64.188 34.51c-20.266 16.006-4.621 25.13-.007 35.559-11.831-10.673-20.509-20.07-14.688-28.815C58.041 28.42 81.722 22.195 76.491 1.587z"/></svg><span>Java Edition</span></div></div>
+          <div class="project-info">
+            <span class="project-num">02</span>
+            <h3>Моды на Minecraft Java</h3>
+            <p>Разработка модификаций для Minecraft Java Edition. Изучение архитектуры игры и Forge API.</p>
+            <div class="project-tags"><span>Java</span><span>Forge</span><span>Minecraft</span></div>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-thumb project-thumb--site"><div class="site-preview"><div class="site-preview-bar"><span></span><span></span><span></span></div><div class="site-preview-content"><div class="sp-logo">Time<span>Revolution</span></div></div></div><div class="project-badge active">В работе</div></div>
+          <div class="project-info">
+            <span class="project-num">03</span>
+            <h3>TimeRevolution</h3>
+            <p>Этот сайт. Практика по созданию сайтов — космическая тематика, анимации, авторизация, интерактив.</p>
+            <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:2rem;"><a href="projects.html" style="color:#00d4ff;text-decoration:underline;text-underline-offset:4px;font-family:Orbitron,sans-serif;font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;">Подробнее</a></div>
+    </div>
+  </section>
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <button class="modal-close" id="modalClose">x</button>
+      <div class="modal-tabs">
+        <button class="modal-tab active" id="tabLogin" onclick="switchTab('login')">Войти</button>
+        <button class="modal-tab" id="tabRegister" onclick="switchTab('register')">Зарегистрироваться</button>
+      </div>
+      <div id="formLogin">
+        <h2 class="modal-title">Вход в <span class="glow-text">систему</span></h2>
+        <form class="modal-form" onsubmit="loginSubmit(event)">
+          <input type="email" placeholder="Email" required />
+          <input type="password" placeholder="Пароль" required />
+          <button type="submit" class="btn-primary">Войти</button>
+          <p class="modal-hint">Нет аккаунта? <a href="#" onclick="switchTab('register'); return false;">Зарегистрироваться</a></p>
+        </form>
+      </div>
+      <div id="formRegister" style="display:none">
+        <h2 class="modal-title">Создать <span class="glow-text">аккаунт</span></h2>
+        <form class="modal-form" onsubmit="registerSubmit(event)">
+          <input type="text" placeholder="Имя" required />
+          <input type="email" placeholder="Email" required />
+          <input type="password" placeholder="Пароль" required />
+          <input type="password" placeholder="Повторите пароль" required />
+          <button type="submit" class="btn-primary">Зарегистрироваться</button>
+          <p class="modal-hint">Уже есть аккаунт? <a href="#" onclick="switchTab('login'); return false;">Войти</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>

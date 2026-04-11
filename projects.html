@@ -1,0 +1,213 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Проекты — TimeRevolution</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .pp-page {
+      position: relative; z-index: 1;
+      width: 100%; max-width: 680px;
+      margin: 0 auto; padding: 5rem 2rem 8rem;
+      display: flex; flex-direction: column;
+      align-items: center; text-align: center; gap: 5rem;
+    }
+    .pp-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2rem,5vw,3.5rem); font-weight: 900;
+      background: linear-gradient(90deg,#fff,#00d4ff,#7c3aed,#00d4ff,#fff);
+      background-size: 300% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      animation: shimmer 4s linear infinite; margin: 0.4rem 0 0.6rem; min-height: 1.2em;
+    }
+    .pp-sub { color: #6b8cba; font-size: 1rem; letter-spacing: 1px; min-height: 1.4em; }
+    .pp-poem { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 1.2rem; }
+    .pp-poem p { color: #6b8cba; font-size: 1.05rem; line-height: 1.9; min-height: 1.4em; text-align: center; margin: 0; }
+    .pp-divider { width: 100%; display: flex; align-items: center; gap: 1.2rem; }
+    .pp-divider-line { flex: 1; height: 1px; background: linear-gradient(90deg,transparent,rgba(0,212,255,0.5),transparent); box-shadow: 0 0 8px rgba(0,212,255,0.2); }
+    .pp-divider-title { font-family: 'Orbitron', sans-serif; font-size: 0.8rem; letter-spacing: 4px; text-transform: uppercase; color: #00d4ff; text-shadow: 0 0 12px rgba(0,212,255,0.6); white-space: nowrap; }
+    .pp-img { overflow: hidden; width: 100%; max-height: 280px; border: 1px solid rgba(0,212,255,0.15); }
+    .pp-img img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.8) saturate(1.2); }
+    .pp-java { display: flex; flex-direction: column; align-items: center; gap: 0.7rem; background: linear-gradient(135deg,#1a0a0a,#2d1010); border: 1px solid rgba(234,45,46,0.25); padding: 2.5rem 4rem; box-shadow: 0 0 30px rgba(234,45,46,0.1); }
+    .pp-java span { font-family: 'Orbitron', sans-serif; font-size: 0.7rem; letter-spacing: 2px; color: #EA2D2E; text-shadow: 0 0 8px rgba(234,45,46,0.5); }
+    .pp-web { width: 220px; background: #020818; border: 1px solid rgba(0,212,255,0.2); box-shadow: 0 0 30px rgba(0,212,255,0.08); overflow: hidden; }
+    .pp-web-bar { background: rgba(0,212,255,0.05); padding: 0.4rem 0.6rem; display: flex; gap: 0.3rem; border-bottom: 1px solid rgba(0,212,255,0.1); }
+    .pp-web-bar span { width: 7px; height: 7px; border-radius: 50%; background: rgba(0,212,255,0.3); display: inline-block; }
+    .pp-web-content { padding: 2rem; display: flex; align-items: center; justify-content: center; }
+    .pp-badge { display: inline-block; font-family: 'Orbitron', sans-serif; font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase; padding: 0.3rem 0.8rem; margin-bottom: 0.5rem; }
+    .pp-badge.red { background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.4); color: #f87171; }
+    .pp-badge.green { background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.4); color: #00d4ff; }
+    .pp-func { width: 100%; background: rgba(255,255,255,0.02); border: 1px solid rgba(0,212,255,0.08); padding: 1.5rem 2rem; display: flex; flex-direction: column; gap: 1.2rem; }
+    .pp-func-item { border-bottom: 1px solid rgba(255,255,255,0.04); padding-bottom: 1rem; }
+    .pp-func-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .pp-func-name { font-family: 'Orbitron', sans-serif; font-size: 0.75rem; letter-spacing: 2px; color: #00d4ff; margin-bottom: 0.4rem; text-transform: uppercase; }
+    .pp-func-desc { color: #6b8cba; font-size: 0.95rem; line-height: 1.8; }
+  </style>
+</head>
+<body>
+  <canvas id="stars"></canvas>
+
+  <header class="navbar">
+    <a href="index.html" class="logo" style="text-decoration:none">
+      <span class="logo-time">Time</span><span class="logo-revolution">Revolution</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Главная</a>
+      <a href="about.html">О нас</a>
+      <a href="services.html">Услуги</a>
+      <a href="projects.html">Проекты</a>
+    </nav>
+    <div style="width:80px"></div>
+  </header>
+
+  <div class="pp-page">
+
+    <!-- Заголовок -->
+    <div style="width:100%">
+      <p class="section-label" id="t1"></p>
+      <h1 class="pp-title" id="t2"></h1>
+      <p class="pp-sub" id="t3"></p>
+    </div>
+
+    <!-- Разделитель Чит -->
+    <div class="pp-divider">
+      <div class="pp-divider-line"></div>
+      <div class="pp-divider-title">Чит клиент</div>
+      <div class="pp-divider-line"></div>
+    </div>
+
+    <!-- Фото чита -->
+    <div class="pp-img">
+      <img src="cheat.png" alt="Чит клиент" />
+    </div>
+
+    <!-- Описание чита -->
+    <div class="pp-poem">
+      <span class="pp-badge red">Заброшен</span>
+      <p id="c1"></p>
+      <p id="c2"></p>
+      <p id="c3"></p>
+    </div>
+
+    <!-- Функции -->
+    <div class="pp-func">
+      <div class="pp-func-item">
+        <div class="pp-func-name">AutoSugarCane</div>
+        <div class="pp-func-desc">Автоматически багает тростник с помощью серверного шара — ломает весь тростник вокруг, собирает его, переделывает в бумагу и продаёт. Всё в одном цикле без участия игрока.</div>
+      </div>
+      <div class="pp-func-item">
+        <div class="pp-func-name">AutoLes</div>
+        <div class="pp-func-desc">Отправляет огромное количество тик-пакетов на сервер, из-за чего сервер считает что игрок ломает блоки с огромной скоростью. На деле ничего не ломается — но деньги начисляются.</div>
+      </div>
+      <div class="pp-func-item">
+        <div class="pp-func-name">AutoLegChest</div>
+        <div class="pp-func-desc">Во время работы AutoLes телепортируется на хом, мгновенно лутает сундук с легом и уходит обратно. Всё происходит за доли секунды — сервер не успевает среагировать.</div>
+      </div>
+      <div class="pp-func-item">
+        <div class="pp-func-name">Дополнительно</div>
+        <div class="pp-func-desc">Чит также включал базовые модули: ESP (подсветка игроков и сущностей), FastPlace (быстрая установка блоков), NoFall (отмена урона от падения) и систему обхода античита.</div>
+      </div>
+    </div>
+
+    <!-- Разделитель Моды -->
+    <div class="pp-divider">
+      <div class="pp-divider-line"></div>
+      <div class="pp-divider-title">Моды на Minecraft</div>
+      <div class="pp-divider-line"></div>
+    </div>
+
+    <!-- Java иконка -->
+    <div class="pp-java">
+      <svg viewBox="0 0 128 128" width="110" height="110">
+        <path fill="#EA2D2E" d="M47.617 98.12s-4.767 2.774 3.397 3.71c9.892 1.13 14.947.968 25.845-1.092 0 0 2.871 1.795 6.873 3.351-24.439 10.47-55.308-.607-36.115-5.969zM44.629 84.455s-5.348 3.959 2.823 4.805c10.567 1.091 18.91 1.18 33.354-1.6 0 0 1.993 2.025 5.132 3.131-29.542 8.64-62.446.68-41.309-6.336z"/>
+        <path fill="#EA2D2E" d="M69.802 61.271c6.025 6.935-1.58 13.17-1.58 13.17s15.289-7.891 8.269-17.777c-6.559-9.215-11.587-13.792 15.635-29.58 0 0-42.731 10.67-22.324 34.187z"/>
+        <path fill="#EA2D2E" d="M76.491 1.587S89.459 14.563 64.188 34.51c-20.266 16.006-4.621 25.13-.007 35.559-11.831-10.673-20.509-20.07-14.688-28.815C58.041 28.42 81.722 22.195 76.491 1.587z"/>
+      </svg>
+      <span>Java Edition</span>
+    </div>
+
+    <div class="pp-poem">
+      <span class="pp-badge green">В разработке</span>
+      <p id="m1"></p>
+      <p id="m2"></p>
+      <p id="m3"></p>
+    </div>
+
+    <!-- Разделитель Веб -->
+    <div class="pp-divider">
+      <div class="pp-divider-line"></div>
+      <div class="pp-divider-title">Веб-разработка</div>
+      <div class="pp-divider-line"></div>
+    </div>
+
+    <!-- Превью сайта -->
+    <div class="pp-web">
+      <div class="pp-web-bar"><span></span><span></span><span></span></div>
+      <div class="pp-web-content">
+        <div class="sp-logo" style="font-size:1rem">Time<span>Revolution</span></div>
+      </div>
+    </div>
+
+    <div class="pp-poem">
+      <span class="pp-badge green">В работе</span>
+      <p id="w1"></p>
+      <p id="w2"></p>
+      <p id="w3"></p>
+      <p id="w4" style="color:#f87171"></p>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    function typeEl(id, text, speed, cb) {
+      const el = document.getElementById(id);
+      if (!el) { if(cb) cb(); return; }
+      let i = 0;
+      function t() {
+        el.textContent = text.slice(0, i);
+        if (i < text.length) { i++; setTimeout(t, speed); }
+        else if (cb) cb();
+      }
+      t();
+    }
+
+    setTimeout(() => {
+      typeEl('t1', 'Мои работы', 70, () =>
+        typeEl('t2', 'Проекты', 100, () =>
+          typeEl('t3', 'Всё что было создано — от первых строк кода до этого сайта.', 35)
+        )
+      );
+    }, 400);
+
+    const texts = {
+      c1: 'Чит клиент для Minecraft Java Edition, написанный под сервер Reallyworld.',
+      c2: 'Включал автоматические функции для фарма ресурсов и заработка внутриигровой валюты.',
+      c3: 'Разработка прекращена — но это был первый серьёзный Java-проект.',
+      m1: 'Создаю модификации для Minecraft Java Edition под популярные СНГ серверы.',
+      m2: 'Системы заработка, фермы ресурсов, донат-функции — всё под конкретный сервер.',
+      m3: 'Работаю с Forge API, умею делать кастомные механики любой сложности.',
+      w1: 'TimeRevolution — первый полноценный веб-проект, написанный с нуля.',
+      w2: 'Canvas, авторизация через localStorage, typing-эффект, IntersectionObserver.',
+      w3: 'Чистый HTML, CSS и JavaScript — без фреймворков.',
+      w4: 'Создание сайтов на заказ пока приостановлено по личным причинам.',
+    };
+
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const id = e.target.id;
+          if (texts[id]) typeEl(id, texts[id], 28);
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    Object.keys(texts).forEach(id => {
+      const el = document.getElementById(id);
+      if (el) obs.observe(el);
+    });
+  </script>
+</body>
+</html>

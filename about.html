@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>О нас — TimeRevolution</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .ap-page {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 5rem 2rem 8rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 5rem;
+    }
+    .ap-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      background: linear-gradient(90deg,#fff,#00d4ff,#7c3aed,#00d4ff,#fff);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 4s linear infinite;
+      margin: 0.4rem 0 0.6rem;
+      min-height: 1.2em;
+    }
+    .ap-sub { color: #6b8cba; font-size: 1rem; letter-spacing: 1px; min-height: 1.4em; }
+    .ap-poem { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 1.2rem; }
+    .ap-poem p { color: #6b8cba; font-size: 1.05rem; line-height: 1.9; min-height: 1.4em; text-align: center; margin: 0; }
+    .ap-tg { display: inline-block; margin-top: 0.8rem; color: #00d4ff; text-decoration: underline; text-underline-offset: 4px; font-family: 'Orbitron', sans-serif; font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; }
+    .ap-divider { width: 100%; display: flex; align-items: center; gap: 1.2rem; }
+    .ap-divider-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(0,212,255,0.5), transparent); box-shadow: 0 0 8px rgba(0,212,255,0.2); }
+    .ap-divider-title { font-family: 'Orbitron', sans-serif; font-size: 0.8rem; letter-spacing: 4px; text-transform: uppercase; color: #00d4ff; text-shadow: 0 0 12px rgba(0,212,255,0.6); white-space: nowrap; }
+    .ap-java { display: flex; flex-direction: column; align-items: center; gap: 0.7rem; background: linear-gradient(135deg,#1a0a0a,#2d1010); border: 1px solid rgba(234,45,46,0.25); padding: 2.5rem 4rem; box-shadow: 0 0 30px rgba(234,45,46,0.1); }
+    .ap-java span { font-family: 'Orbitron', sans-serif; font-size: 0.7rem; letter-spacing: 2px; color: #EA2D2E; text-shadow: 0 0 8px rgba(234,45,46,0.5); }
+    .ap-web { width: 220px; background: #020818; border: 1px solid rgba(0,212,255,0.2); box-shadow: 0 0 30px rgba(0,212,255,0.08); overflow: hidden; }
+    .ap-web-bar { background: rgba(0,212,255,0.05); padding: 0.4rem 0.6rem; display: flex; gap: 0.3rem; border-bottom: 1px solid rgba(0,212,255,0.1); }
+    .ap-web-bar span { width: 7px; height: 7px; border-radius: 50%; background: rgba(0,212,255,0.3); display: inline-block; }
+    .ap-web-content { padding: 2rem; display: flex; align-items: center; justify-content: center; }
+  </style>
+</head>
+<body>
+  <canvas id="stars"></canvas>
+
+  <header class="navbar">
+    <a href="index.html" class="logo" style="text-decoration:none">
+      <span class="logo-time">Time</span><span class="logo-revolution">Revolution</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Главная</a>
+      <a href="about.html">О нас</a>
+      <a href="services.html">Услуги</a>
+      <a href="projects.html">Проекты</a>
+    </nav>
+    <div style="width:80px"></div>
+  </header>
+
+  <div class="ap-page">
+
+    <!-- Заголовок -->
+    <div style="width:100%">
+      <p class="section-label" id="t1"></p>
+      <h1 class="ap-title" id="t2"></h1>
+      <p class="ap-sub" id="t3"></p>
+    </div>
+
+    <!-- Аватарка -->
+    <div class="about-avatar" style="width:130px;height:130px;">
+      <div class="avatar-ring"></div>
+      <svg viewBox="0 0 64 64" width="64" height="64" style="position:relative;z-index:1;">
+        <circle cx="32" cy="22" r="13" fill="rgba(0,212,255,0.1)" stroke="rgba(0,212,255,0.5)" stroke-width="1.5"/>
+        <path d="M8 58 Q8 40 32 40 Q56 40 56 58" fill="rgba(0,212,255,0.07)" stroke="rgba(0,212,255,0.5)" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+    <!-- О себе -->
+    <div class="ap-poem">
+      <p id="bio1"></p>
+      <p id="bio2"></p>
+      <p id="bio3"></p>
+      <p id="bio4"></p>
+      <a href="https://t.me/+6YQIXFQlQGsxYzgy" target="_blank" class="ap-tg" id="tglink"></a>
+    </div>
+
+    <!-- Разделитель Java -->
+    <div class="ap-divider">
+      <div class="ap-divider-line"></div>
+      <div class="ap-divider-title">Java Modding</div>
+      <div class="ap-divider-line"></div>
+    </div>
+
+    <!-- Java иконка -->
+    <div class="ap-java">
+      <svg viewBox="0 0 128 128" width="110" height="110">
+        <path fill="#EA2D2E" d="M47.617 98.12s-4.767 2.774 3.397 3.71c9.892 1.13 14.947.968 25.845-1.092 0 0 2.871 1.795 6.873 3.351-24.439 10.47-55.308-.607-36.115-5.969zM44.629 84.455s-5.348 3.959 2.823 4.805c10.567 1.091 18.91 1.18 33.354-1.6 0 0 1.993 2.025 5.132 3.131-29.542 8.64-62.446.68-41.309-6.336z"/>
+        <path fill="#EA2D2E" d="M69.802 61.271c6.025 6.935-1.58 13.17-1.58 13.17s15.289-7.891 8.269-17.777c-6.559-9.215-11.587-13.792 15.635-29.58 0 0-42.731 10.67-22.324 34.187z"/>
+        <path fill="#EA2D2E" d="M76.491 1.587S89.459 14.563 64.188 34.51c-20.266 16.006-4.621 25.13-.007 35.559-11.831-10.673-20.509-20.07-14.688-28.815C58.041 28.42 81.722 22.195 76.491 1.587z"/>
+      </svg>
+      <span>Java Edition</span>
+    </div>
+
+    <!-- Про моды -->
+    <div class="ap-poem">
+      <p id="mod1"></p>
+      <p id="mod2"></p>
+      <p id="mod3"></p>
+    </div>
+
+    <!-- Разделитель Веб -->
+    <div class="ap-divider">
+      <div class="ap-divider-line"></div>
+      <div class="ap-divider-title">Веб-разработка</div>
+      <div class="ap-divider-line"></div>
+    </div>
+
+    <!-- Превью сайта -->
+    <div class="ap-web">
+      <div class="ap-web-bar"><span></span><span></span><span></span></div>
+      <div class="ap-web-content">
+        <div class="sp-logo" style="font-size:1rem">Time<span>Revolution</span></div>
+      </div>
+    </div>
+
+    <!-- Про сайты -->
+    <div class="ap-poem">
+      <p id="web1"></p>
+      <p id="web2"></p>
+      <p id="web3"></p>
+      <p id="web4" style="color:#f87171"></p>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    function typeEl(id, text, speed, cb) {
+      const el = document.getElementById(id);
+      if (!el) { if(cb) cb(); return; }
+      let i = 0;
+      function t() {
+        el.textContent = text.slice(0, i);
+        if (i < text.length) { i++; setTimeout(t, speed); }
+        else if (cb) cb();
+      }
+      t();
+    }
+
+    setTimeout(() => {
+      typeEl('t1', 'Кто я', 70, () =>
+        typeEl('t2', 'О нас', 90, () =>
+          typeEl('t3', 'Всё о разработчике стоящем за TimeRevolution.', 35)
+        )
+      );
+    }, 400);
+
+    const texts = {
+      bio1: 'Занимаюсь кодингом около полугода.',
+      bio2: 'За это время познакомился с Python, JavaScript, Golang и Java.',
+      bio3: 'Каждый язык открыл что-то новое — новый способ думать и решать задачи.',
+      bio4: 'Есть свой Telegram-канал — там всё о проектах, заказах и обновлениях.',
+      tglink: '→ Перейти в Telegram',
+      mod1: 'Создаю модификации для Minecraft Java Edition под популярные СНГ серверы.',
+      mod2: 'Системы заработка, фермы ресурсов, донат-функции, кастомные механики прогрессии —',
+      mod3: 'всё что нужно серверу чтобы игроки возвращались снова и снова.',
+      web1: 'Разрабатываю сайты с нуля — лендинги, портфолио, многостраничные проекты.',
+      web2: 'Анимации, авторизация, адаптивный дизайн, интерактивные элементы —',
+      web3: 'каждый сайт делается под конкретную задачу и аудиторию.',
+      web4: 'На данный момент создание сайтов на заказ приостановлено по личным причинам.',
+    };
+
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const id = e.target.id;
+          if (texts[id]) typeEl(id, texts[id], 28);
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    Object.keys(texts).forEach(id => {
+      const el = document.getElementById(id);
+      if (el) obs.observe(el);
+    });
+  </script>
+</body>
+</html>
